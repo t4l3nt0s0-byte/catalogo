@@ -39,6 +39,7 @@
           +   '<p class="desc">'+p.desc+'</p>'
           +   '<div class="price"><b>'+peso(p.precio)+'</b><small>MXN / '+p.unidad+'</small></div>'
           +   note
+          +   '<button class="add-cot" data-add-slug="'+p.slug+'"><span>＋</span> Agregar a cotización</button>'
           + '</div>'
           + '</article>'
         );
@@ -89,7 +90,8 @@
     +     '<div class="pricebox"><b id="lbPrice"></b><small id="lbUnit"></small></div>'
     +     '<p class="note" id="lbNote"></p>'
     +     '<div class="actions">'
-    +       '<a class="btn wa lg" id="lbWa" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 32 32"><path d="M16 .4C7.4.4.5 7.3.5 15.9c0 2.8.7 5.4 2 7.8L.3 31.6l8.1-2.1c2.3 1.3 4.9 1.9 7.6 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.4 16 .4z"/></svg>Cotizar por WhatsApp</a>'
+    +       '<button class="btn gold lg" id="lbAdd" data-add-slug="">Agregar a cotización</button>'
+    +       '<a class="btn wa lg" id="lbWa" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 32 32"><path d="M16 .4C7.4.4.5 7.3.5 15.9c0 2.8.7 5.4 2 7.8L.3 31.6l8.1-2.1c2.3 1.3 4.9 1.9 7.6 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.4 16 .4z"/></svg>Cotizar este por WhatsApp</a>'
     +       '<button class="btn ghost" data-close>Seguir viendo</button>'
     +     '</div>'
     +   '</div>'
@@ -102,7 +104,7 @@
     name: lb.querySelector("#lbName"), vol: lb.querySelector("#lbVol"),
     desc: lb.querySelector("#lbDesc"), price: lb.querySelector("#lbPrice"),
     unit: lb.querySelector("#lbUnit"), note: lb.querySelector("#lbNote"),
-    wa: lb.querySelector("#lbWa")
+    wa: lb.querySelector("#lbWa"), add: lb.querySelector("#lbAdd")
   };
 
   function setMode(mode){
@@ -130,6 +132,7 @@
     el.note.style.display = p.tag ? "" : "none";
     var msg = "Hola Casa Don Ramón, me interesa *"+p.nombre+"* de la colección "+col.nombre+" ("+p.vol+", "+peso(p.precio)+"). ¿Me pueden dar más información?";
     el.wa.href = window.waLink(msg);
+    el.add.setAttribute("data-add-slug", slug);
 
     // video
     if(p.video){
@@ -155,6 +158,7 @@
 
   // delegación de eventos
   document.addEventListener("click", function(e){
+    if(e.target.closest("[data-add-slug]")) return; // el carrito maneja este clic
     var card = e.target.closest(".prod-card");
     if(card){ open(card.dataset.slug); return; }
     if(e.target.closest("[data-close]")){ close(); return; }

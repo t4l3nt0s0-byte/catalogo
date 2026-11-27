@@ -72,10 +72,17 @@
   wa.innerHTML = '<svg viewBox="0 0 32 32"><path d="M16 .4C7.4.4.5 7.3.5 15.9c0 2.8.7 5.4 2 7.8L.3 31.6l8.1-2.1c2.3 1.3 4.9 1.9 7.6 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.4 16 .4zm0 28.4c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.8 1.3 1.3-4.7-.3-.5a12.8 12.8 0 01-2-6.9C3.2 8.9 8.9 3.2 16 3.2S28.8 8.9 28.8 16 23.1 28.8 16 28.8zm7.2-9.6c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2s-1 1.3-1.3 1.6c-.2.2-.5.3-.9.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.2-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.2.1-.5 0-.7l-1.2-3c-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 3.9c.2.3 2.8 4.3 6.8 6 .9.4 1.7.6 2.2.8.9.3 1.8.2 2.4.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.4-.3-.8-.5z"/></svg>';
   document.body.appendChild(wa);
 
-  // ---- Música ambiental (libre de derechos, generada para la marca) ----
+  // ---- Música ambiental (libre de derechos) — una pista distinta por página ----
+  var TRACKS = {
+    "index.html":"ambiente-inicio", "":"ambiente-inicio",
+    "catalogo.html":"ambiente-catalogo",
+    "personalizacion.html":"ambiente-personalizacion",
+    "contacto.html":"ambiente-contacto"
+  };
+  var track = TRACKS[PAGE] || "ambiente-inicio";
   var audio = document.createElement("audio");
   audio.loop = true; audio.preload = "none"; audio.volume = 0.32;
-  audio.innerHTML = '<source src="ambiente-agave.ogg" type="audio/ogg"><source src="ambiente-agave.mp3" type="audio/mpeg">';
+  audio.innerHTML = '<source src="'+track+'.ogg" type="audio/ogg"><source src="'+track+'.mp3" type="audio/mpeg">';
   document.body.appendChild(audio);
 
   var sndBtn = document.createElement("button");
