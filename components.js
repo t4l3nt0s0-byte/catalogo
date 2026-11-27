@@ -72,6 +72,43 @@
   wa.innerHTML = '<svg viewBox="0 0 32 32"><path d="M16 .4C7.4.4.5 7.3.5 15.9c0 2.8.7 5.4 2 7.8L.3 31.6l8.1-2.1c2.3 1.3 4.9 1.9 7.6 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.4 16 .4zm0 28.4c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.8 1.3 1.3-4.7-.3-.5a12.8 12.8 0 01-2-6.9C3.2 8.9 8.9 3.2 16 3.2S28.8 8.9 28.8 16 23.1 28.8 16 28.8zm7.2-9.6c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2s-1 1.3-1.3 1.6c-.2.2-.5.3-.9.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.2-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.2.1-.5 0-.7l-1.2-3c-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 3.9c.2.3 2.8 4.3 6.8 6 .9.4 1.7.6 2.2.8.9.3 1.8.2 2.4.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.4-.3-.8-.5z"/></svg>';
   document.body.appendChild(wa);
 
+  // ---- Música ambiental (libre de derechos, generada para la marca) ----
+  var audio = document.createElement("audio");
+  audio.loop = true; audio.preload = "none"; audio.volume = 0.32;
+  audio.innerHTML = '<source src="ambiente-agave.ogg" type="audio/ogg"><source src="ambiente-agave.mp3" type="audio/mpeg">';
+  document.body.appendChild(audio);
+
+  var sndBtn = document.createElement("button");
+  sndBtn.className = "snd-toggle";
+  sndBtn.setAttribute("aria-label", "Activar o silenciar música");
+  var ICON_ON  = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16 8.5a4 4 0 010 7M18.5 6a7.5 7.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var ICON_OFF = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  function readPref(){ try{ return localStorage.getItem("cdrAudio")==="on"; }catch(e){ return false; } }
+  function savePref(v){ try{ localStorage.setItem("cdrAudio", v?"on":"off"); }catch(e){} }
+  function render(on){ sndBtn.innerHTML = on?ICON_ON:ICON_OFF; sndBtn.classList.toggle("on", on); }
+  var playing = false;
+  function start(){ audio.play().then(function(){ playing=true; render(true); }).catch(function(){ playing=false; render(false); }); }
+  function stop(){ audio.pause(); playing=false; render(false); }
+  render(false);
+  sndBtn.addEventListener("click", function(){
+    if(playing){ stop(); savePref(false); }
+    else { start(); savePref(true); }
+  });
+  document.body.appendChild(sndBtn);
+  // reanudar entre páginas: si quedó activada, arranca al primer gesto del usuario
+  if(readPref()){
+    render(true); // muestra estado "encendido"
+    var resume = function(){
+      start();
+      window.removeEventListener("pointerdown", resume);
+      window.removeEventListener("keydown", resume);
+      window.removeEventListener("scroll", resume);
+    };
+    window.addEventListener("pointerdown", resume, {once:true});
+    window.addEventListener("keydown", resume, {once:true});
+    window.addEventListener("scroll", resume, {once:true, passive:true});
+  }
+
   // ---- FOOTER ----
   var footer = document.createElement("footer");
   footer.className = "site-footer";
@@ -91,6 +128,7 @@
     +   '</ul></div>'
     +   '<div class="footer-col"><h4>Contacto</h4><ul>'
     +     '<li><a href="'+window.waLink(defaultMsg)+'" target="_blank" rel="noopener">WhatsApp '+M.whatsappVisible+'</a></li>'
+    +     '<li><a href="mailto:ilse.g4rrido@gmail.com">Ilse Garrido · correo</a></li>'
     +     '<li><a href="contacto.html">Pedidos y cotizaciones</a></li>'
     +     '<li><span>Envíos a toda la República</span></li>'
     +     '<li><span>Pedidos desde 1 botella</span></li>'
@@ -102,6 +140,28 @@
     + '</div>'
     + '</div>';
   document.body.appendChild(footer);
+
+  // ---- Encabezado y pie SOLO para impresión / PDF ----
+  var pHead = document.createElement("div");
+  pHead.className = "print-only print-header";
+  pHead.innerHTML =
+    '<div class="ph-brand">DETALLES CON AGAVE · '+M.casa+'</div>'
+    + '<div class="ph-meta">Catálogo de botellas · WhatsApp '+M.whatsappVisible+' · ilse.g4rrido@gmail.com</div>';
+  document.body.prepend(pHead);
+
+  var pFoot = document.createElement("div");
+  pFoot.className = "print-only print-footer";
+  pFoot.innerHTML = 'Precios en MXN por botella sin grabado; el grabado se cotiza por separado. '+M.vigencia+' Venta exclusiva para mayores de 18 años.';
+  document.body.appendChild(pFoot);
+
+  // botón imprimir / guardar PDF (en el pie)
+  var pb = document.createElement("button");
+  pb.className = "print-link";
+  pb.type = "button";
+  pb.textContent = "Imprimir / Guardar PDF";
+  pb.addEventListener("click", function(){ window.print(); });
+  var fb = footer.querySelector(".footer-bottom");
+  if(fb) fb.appendChild(pb);
 
   // ---- Reveal on scroll ----
   var io = new IntersectionObserver(function(entries){

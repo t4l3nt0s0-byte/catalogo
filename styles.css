@@ -395,6 +395,15 @@ section{position:relative}
 .cine-frame video{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:760px){.cine-wrap{grid-template-columns:1fr;text-align:center}.cine-copy p{margin-inline:auto}}
 
+/* ---------- Botón de música ambiental ---------- */
+.snd-toggle{position:fixed;right:18px;bottom:86px;z-index:80;width:48px;height:48px;border-radius:50%;
+  border:1px solid var(--line-2);background:rgba(23,16,9,.82);color:var(--gold-2);cursor:pointer;
+  display:grid;place-items:center;backdrop-filter:blur(8px);transition:transform .4s var(--ease),background .4s,color .4s}
+.snd-toggle svg{width:22px;height:22px;fill:currentColor}
+.snd-toggle:hover{transform:scale(1.08) translateY(-2px);color:var(--bone)}
+.snd-toggle.on{background:linear-gradient(135deg,var(--gold-deep),var(--gold-2));color:#2a1b0c;border-color:transparent}
+.snd-toggle.on::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold-2);animation:pulse 2.6s ease-out infinite}
+
 /* ---------- WhatsApp float ---------- */
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:80;width:58px;height:58px;border-radius:50%;
   background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45);
@@ -430,3 +439,59 @@ section{position:relative}
 /* ---------- utility ---------- */
 .lock{overflow:hidden}
 .mt-cta{text-align:center;margin-top:3rem}
+
+/* botón imprimir en el pie */
+.print-link{background:none;border:0;border-bottom:1px solid var(--line-2);color:rgba(247,239,225,.55);
+  font-family:var(--sans);font-size:.74rem;letter-spacing:.06em;cursor:pointer;padding:0 0 2px;transition:color .3s}
+.print-link:hover{color:var(--gold-2)}
+
+/* ---------- SOLO IMPRESIÓN ---------- */
+.print-only{display:none}
+
+@media print{
+  @page{ size:A4; margin:14mm 12mm; }
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff!important;color:#1d140b!important;font-size:10.5pt;line-height:1.4}
+  /* ocultar todo el "cromo" e interactividad */
+  .site-header,.burger,.marquee,.scroll-cue,.wa-float,.snd-toggle,.lb,
+  .hero__stage,.hero__cta,.nav-cta,.no-print,.btn,.filter-nav,
+  video,.cine-frame,.story__media video,.prod-card__media .zoom,
+  .prod-card__media .sheen,.prod-card__media .vbadge,.mt-cta,
+  .site-footer .footer-top,.footer-bottom .print-link{display:none!important}
+  [data-reveal]{opacity:1!important;transform:none!important}
+  a{color:#1d140b!important;text-decoration:none}
+
+  /* encabezado / pie de impresión */
+  .print-only{display:block}
+  .print-header{text-align:center;border-bottom:1.5px solid #b8902f;padding-bottom:6pt;margin-bottom:10pt}
+  .print-header .ph-brand{font-family:var(--serif);font-size:15pt;font-weight:600;color:#7a5a1f;letter-spacing:.5px}
+  .print-header .ph-meta{font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:#6b4e38;margin-top:3pt}
+  .print-footer{text-align:center;font-size:7.5pt;color:#6b4e38;border-top:1px solid #d8c7a6;padding-top:6pt;margin-top:12pt}
+
+  /* secciones a blanco, sin rellenos enormes */
+  .section,.coll-block,.catalog-hero,.perso-hero,.section.dark,.section.bone,.section.cream{
+    background:#fff!important;color:#1d140b!important;padding:6pt 0!important}
+  .catalog-hero,.perso-hero{display:none!important}
+  .coll-block:nth-child(even){background:#fff!important}
+  .section-head p,.story__body p,.coll-block__head .resumen{color:#4a3526!important}
+
+  /* catálogo: rejilla compacta, tarjetas sin cortes */
+  .coll-block{break-inside:auto;padding:4pt 0!important}
+  .coll-block__head{border-bottom:1px solid #d8c7a6;margin-bottom:8pt;padding-bottom:4pt;break-after:avoid}
+  .coll-block__head h2{font-size:15pt;color:#1d140b!important}
+  .coll-block__head .sub{color:#7a5a1f!important}
+  .prod-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8pt!important}
+  .prod-card{break-inside:avoid;border:1px solid #e3d6bd!important;background:#fff!important;box-shadow:none!important;transform:none!important}
+  .prod-card__media{aspect-ratio:auto!important;height:120pt!important;background:#fbf6ec!important}
+  .prod-card__media img{height:108pt!important;filter:none!important;transform:none!important}
+  .prod-card__body{padding:6pt 8pt 8pt!important}
+  .prod-card__body h3{font-size:12pt;margin:.1rem 0 .25rem}
+  .prod-card__body .desc{font-size:8pt;color:#4a3526!important;margin-bottom:4pt}
+  .prod-card__body .price b{font-size:12pt;color:#7a5a1f!important}
+  .prod-card__body .price small{color:#6b4e38!important}
+  .prod-card__body .note{color:#3f5e3a!important}
+
+  /* galería personalización en impresión */
+  .gal{columns:3}
+  .step{break-inside:avoid;border:1px solid #e3d6bd!important;background:#fff!important}
+}

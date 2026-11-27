@@ -12,7 +12,9 @@ Catálogo digital de botellas de colección y servicio de grabado personalizado,
 - **Video cinematográfico de los tequilas**: botella sobre mesa de madera frente al campo de agave, con movimiento de cámara y textos, al estilo del clip de la marca. Los productos insignia incluyen su video (botón *Foto / Video* en la ficha) y la página de Personalización muestra el video original.
 - **Botellas con movimiento**: animaciones al pasar el cursor, flotación, destellos dorados y aparición al hacer scroll.
 - **Clic para ampliar**: cada botella abre una ficha grande con su información, precio y botón de WhatsApp.
-- **Contacto por WhatsApp** al **55 2669 6555** desde botones, botón flotante y un formulario que arma el mensaje.
+- **Contacto por WhatsApp** al **55 2669 6555** desde botones, botón flotante y un formulario que arma el mensaje. Atención a clientes: **Ilse Garrido · ilse.g4rrido@gmail.com**.
+- **Música ambiental** relajante y libre de derechos (`ambiente-agave.mp3/.ogg`), con botón de encender/apagar (apagada por defecto; recuerda tu preferencia al navegar).
+- **Impresión / PDF**: el botón *Descargar catálogo en PDF* (o Ctrl/Cmd + P) genera un catálogo limpio con el encabezado de la marca y los datos de contacto. Listo para enviar.
 - **100% responsivo** (teléfono, tablet y escritorio).
 
 ## 🚀 Cómo publicarlo en GitHub Pages
