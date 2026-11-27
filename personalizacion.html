@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personalización y grabado · Casa Don Ramón — Detalles con Agave</title>
+<meta name="description" content="Grabado personalizado de botellas para bodas, aniversarios, cumpleaños, XV años, bautizos y primera comunión. Casa Don Ramón · Detalles con Agave.">
+<link rel="icon" href="brand-badge.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-header="light">
+
+<header class="perso-hero">
+  <div class="wrap" data-reveal>
+    <span class="eyebrow light">Servicio de grabado</span>
+    <h1>Personaliza<br>cada <em>instante</em></h1>
+    <p>Elige tu botella y cuéntanos qué celebras. Grabamos nombres, fechas o dedicatorias en las presentaciones disponibles. El grabado se cotiza por separado, con 10 a 15 días de anticipación.</p>
+    <div class="hero__cta" style="margin-top:1.8rem">
+      <a class="btn gold lg" id="psWa" target="_blank" rel="noopener">Cotizar mi grabado</a>
+      <a class="btn light lg" href="catalogo.html">Ver botellas disponibles</a>
+    </div>
+  </div>
+</header>
+
+<!-- VIDEO CINEMATOGRÁFICO -->
+<section class="section cream">
+  <div class="wrap">
+    <div class="cine-wrap">
+      <div class="cine-copy" data-reveal>
+        <span class="eyebrow">El video</span>
+        <h2>Personaliza cada instante</h2>
+        <p>Cada botella de la línea personalizada se graba a mano con tu nombre, tu fecha o tu dedicatoria. Orgullosamente mexicano, con la magia del corte diamante.</p>
+        <a class="btn gold lg" id="vdWa" target="_blank" rel="noopener">Quiero la mía</a>
+      </div>
+      <div class="cine-frame" data-reveal data-delay="1">
+        <video autoplay muted loop playsinline preload="metadata"
+               poster="don-ramon-personaliza-poster.jpg">
+          <source src="don-ramon-personaliza.webm" type="video/webm">
+          <source src="don-ramon-personaliza.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="section bone">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="hair"></span> <span class="eyebrow">Inspiración</span> <span class="hair"></span>
+      <h2>Así se ve tu botella personalizada</h2>
+      <p>Grabados para bodas, cumpleaños, aniversarios y otros momentos especiales. Toca una imagen para verla en grande.</p>
+    </div>
+    <div class="gal" id="galeria" data-reveal></div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="section cream">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Cómo funciona</span>
+      <h2>Tu dedicatoria, paso a paso</h2>
+    </div>
+    <div class="steps">
+      <div class="step" data-reveal data-delay="1"><h3>Elige tu botella</h3><p>Selecciona la presentación de nuestro catálogo que mejor se ajuste a la ocasión.</p></div>
+      <div class="step" data-reveal data-delay="2"><h3>Cuéntanos qué celebras</h3><p>Nombres, fechas, iniciales o una dedicatoria. Nosotros te sugerimos el estilo de grabado.</p></div>
+      <div class="step" data-reveal data-delay="3"><h3>Cotizamos el grabado</h3><p>El grabado se cotiza por separado. Pide con 10 a 15 días de anticipación para eventos.</p></div>
+      <div class="step" data-reveal data-delay="4"><h3>Recíbela en tu evento</h3><p>Pagos y envíos directamente con la marca, a toda la República.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OCASIONES -->
+<section class="section dark center">
+  <div class="wrap" data-reveal>
+    <span class="eyebrow light">Para cada celebración</span>
+    <h2 style="font-size:clamp(2rem,4.6vw,3.2rem);margin:.6rem 0 1.6rem">Bodas · Aniversarios · XV años · Bautizos · Primera comunión</h2>
+    <p style="color:rgba(247,239,225,.7);max-width:36rem;margin:0 auto 2rem">Creamos recuerdos y regalos únicos. Cuéntanos tu idea y la hacemos realidad sobre el agave.</p>
+    <a class="btn wa lg" id="psWa2" target="_blank" rel="noopener">
+      <svg class="ico" viewBox="0 0 32 32"><path d="M16 .4C7.4.4.5 7.3.5 15.9c0 2.8.7 5.4 2 7.8L.3 31.6l8.1-2.1c2.3 1.3 4.9 1.9 7.6 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.4 16 .4z"/></svg>
+      Platícanos tu idea por WhatsApp
+    </a>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script src="components.js"></script>
+<script src="personalizacion.js"></script>
+<script>
+  var m = window.waLink("Hola Casa Don Ramón, quiero cotizar un grabado personalizado para una celebración.");
+  document.getElementById("psWa").href = m;
+  document.getElementById("psWa2").href = m;
+  document.getElementById("vdWa").href = m;
+</script>
+</body>
+</html>
