@@ -15,6 +15,39 @@
   // ---- ruta base para assets (funciona en subcarpetas de GitHub Pages) ----
   var PAGE = (location.pathname.split("/").pop() || "index.html");
 
+  // ---- VERIFICACIÓN DE EDAD (18+) ----
+  (function ageGate(){
+    try { if (localStorage.getItem("dcr_age_ok") === "1") return; } catch(e){}
+    var g = document.createElement("div");
+    g.className = "age-gate";
+    g.setAttribute("role","dialog");
+    g.setAttribute("aria-modal","true");
+    g.setAttribute("aria-label","Verificación de edad");
+    g.innerHTML =
+      '<div class="age-box">'
+      + '<img class="age-logo" src="brand-badge.png" alt="Casa Don Ramón">'
+      + '<span class="age-eyebrow">Casa Don Ramón · Detalles con Agave</span>'
+      + '<h2>¿Eres mayor de 18 años?</h2>'
+      + '<p>Para visitar este sitio necesitas tener la edad legal para consumir bebidas alcohólicas. Al ingresar confirmas que eres mayor de edad.</p>'
+      + '<div class="age-actions">'
+      +   '<button class="btn gold lg" id="ageYes">Sí, soy mayor de edad</button>'
+      +   '<button class="age-no" id="ageNo">No, soy menor</button>'
+      + '</div>'
+      + '<p class="age-legal">El abuso en el consumo de este producto es nocivo para la salud. Venta exclusiva para mayores de 18 años. Evita el exceso.</p>'
+      + '</div>';
+    document.body.appendChild(g);
+    document.documentElement.classList.add("age-lock");
+    document.getElementById("ageYes").addEventListener("click", function(){
+      try { localStorage.setItem("dcr_age_ok","1"); } catch(e){}
+      g.remove();
+      document.documentElement.classList.remove("age-lock");
+    });
+    document.getElementById("ageNo").addEventListener("click", function(){
+      try { window.location.replace("about:blank"); }
+      catch(e){ try { history.back(); } catch(e2){ window.location.href = "https://www.google.com"; } }
+    });
+  })();
+
   // ---- HEADER ----
   var nav = [
     {href:"index.html", t:"Inicio"},
@@ -127,7 +160,7 @@
     +     '<li><a href="personalizacion.html">Personalización</a></li>'
     +     '<li><a href="predisenos.html">Prediseños 2026</a></li>'
     +     '<li><a href="catalogo.html#swarovski">Edición Swarovski®</a></li>'
-    +     '<li><a href="catalogo.html#arte-legendario">Arte Legendario</a></li>'
+    +     '<li><a href="index.html#preguntas">Preguntas frecuentes</a></li>'
     +   '</ul></div>'
     +   '<div class="footer-col"><h4>Contacto</h4><ul>'
     +     '<li><a href="'+window.waLink(defaultMsg)+'" target="_blank" rel="noopener">WhatsApp '+M.whatsappVisible+'</a></li>'
@@ -138,7 +171,7 @@
     +   '</ul></div>'
     + '</div>'
     + '<div class="footer-bottom">'
-    +   '<span>© '+year+' '+M.casa+'. Todos los derechos reservados.</span>'
+    +   '<span>© '+year+' '+M.casa+'. Todos los derechos reservados. · <a href="index.html#aviso-privacidad">Aviso de privacidad</a></span>'
     +   '<span class="legal">Evita el exceso. Venta exclusiva para mayores de 18 años. '+M.vigencia+'</span>'
     + '</div>'
     + '</div>';
