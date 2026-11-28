@@ -681,7 +681,8 @@ section{position:relative}
 .print-only{display:none}
 
 @media print{
-  @page{ size:A4; margin:14mm 12mm; }
+  @page{ size:Letter; margin:0; }
+  body:not(.has-print-catalog){ padding:14mm 12mm; }
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html,body{background:#fff!important;color:#1d140b!important;font-size:10.5pt;line-height:1.4}
   /* ocultar todo el "cromo" e interactividad */
@@ -727,4 +728,79 @@ section{position:relative}
   /* galería personalización en impresión */
   .gal{columns:3}
   .step{break-inside:avoid;border:1px solid #e3d6bd!important;background:#fff!important}
+}
+
+/* ===== Catálogo PDF estilo revista ===== */
+#printCatalog{ display:none; }
+
+@media print{
+  body.has-print-catalog{ padding:0 !important; margin:0 !important; background:#fff !important; }
+  body.has-print-catalog > *:not(#printCatalog){ display:none !important; }
+  #printCatalog{ display:block !important; color:#241a0e; font-family:var(--sans); }
+  #printCatalog *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; box-sizing:border-box; }
+
+  #printCatalog .pc-page{ position:relative; width:215.9mm; min-height:279.2mm; padding:17mm 16mm 16mm; background:#fff; overflow:hidden; break-after:page; page-break-after:always; }
+  #printCatalog .pc-page:last-child{ break-after:auto; page-break-after:auto; }
+
+  /* Portada */
+  #printCatalog .pc-cover{ padding:0; }
+  #printCatalog .pc-cover-inner{ min-height:279.2mm; padding:19mm 18mm; display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center;
+    color:#f7efe1; background:radial-gradient(120% 70% at 50% 18%, #2b1d13, #130d07 72%); }
+  #printCatalog .pc-cover-mid{ display:flex; flex-direction:column; align-items:center; }
+  #printCatalog .pc-badge{ width:33mm; height:33mm; object-fit:contain; margin-bottom:5mm; }
+  #printCatalog .pc-cover-eyebrow{ font-size:9pt; letter-spacing:.26em; text-transform:uppercase; color:var(--pc-a2); }
+  #printCatalog .pc-cover-title{ font-family:var(--serif); font-weight:600; font-size:40pt; line-height:1.03; margin:4mm 0 5mm; color:#fbf6ec; }
+  #printCatalog .pc-cover-ribbon{ display:inline-block; font-size:10pt; letter-spacing:.14em; text-transform:uppercase; color:#1a120a; background:linear-gradient(180deg,var(--pc-a2),var(--pc-a)); padding:2.6mm 7mm; border-radius:40px; }
+  #printCatalog .pc-cover-motif{ margin:9mm 0 7mm; }
+  #printCatalog .pc-cover-tag{ font-family:var(--serif); font-style:italic; font-size:15pt; color:rgba(247,239,225,.88); max-width:125mm; margin:0; }
+  #printCatalog .pc-cover-bot{ display:flex; flex-direction:column; align-items:center; gap:3mm; }
+  #printCatalog .pc-cover-url{ font-size:11pt; letter-spacing:.1em; color:var(--pc-a2); }
+  #printCatalog .pc-cover-sub{ font-size:8.5pt; letter-spacing:.1em; text-transform:uppercase; color:rgba(247,239,225,.6); }
+
+  /* Ornamento */
+  #printCatalog .pc-orn{ display:flex; align-items:center; justify-content:center; gap:4mm; }
+  #printCatalog .pc-orn-line{ width:24mm; height:1px; background:linear-gradient(90deg,transparent,var(--pc-a2)); }
+  #printCatalog .pc-orn-line:last-child{ background:linear-gradient(90deg,var(--pc-a2),transparent); }
+  #printCatalog .pc-orn svg{ display:block; }
+  #printCatalog .pc-orn-dim{ opacity:.72; }
+
+  /* Encabezado de colección */
+  #printCatalog .pc-colhead{ text-align:center; margin-bottom:7mm; }
+  #printCatalog .pc-eyebrow{ font-size:8.5pt; letter-spacing:.22em; text-transform:uppercase; color:var(--pc-a); }
+  #printCatalog .pc-colhead h2{ font-family:var(--serif); font-weight:600; font-size:24pt; color:#20160b; margin:2mm 0 3mm; line-height:1.05; }
+  #printCatalog .pc-colhead h2 em{ font-style:italic; font-size:15pt; color:#6b5235; }
+  #printCatalog .pc-resumen{ font-family:var(--serif); font-style:italic; font-size:11pt; color:#5a4631; max-width:150mm; margin:0 auto 3.5mm; line-height:1.38; }
+  #printCatalog .pc-rule{ display:block; width:38mm; height:2px; margin:0 auto; background:linear-gradient(90deg,transparent,var(--pc-a),transparent); }
+  #printCatalog .pc-colhead-cont{ margin-bottom:5mm; }
+  #printCatalog .pc-colhead-cont h2{ font-size:15pt; color:#6b5235; }
+
+  /* Rejilla de productos */
+  #printCatalog .pc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8mm 9mm; }
+  #printCatalog .pc-card{ break-inside:avoid; text-align:center; }
+  #printCatalog .pc-imgwrap{ height:60mm; display:flex; align-items:flex-end; justify-content:center; padding:3mm; background:linear-gradient(170deg,#fcf8ef,#f1e6d1); border:1px solid #e8dabf; border-radius:3mm; }
+  #printCatalog .pc-imgwrap img{ max-height:52mm; max-width:86%; object-fit:contain; }
+  #printCatalog .pc-name{ font-family:var(--serif); font-weight:600; font-size:14pt; color:#20160b; margin:3mm 0 .8mm; line-height:1.1; }
+  #printCatalog .pc-vol{ font-size:7.5pt; letter-spacing:.14em; text-transform:uppercase; color:#8a7257; }
+  #printCatalog .pc-price{ font-family:var(--serif); font-size:14pt; color:var(--pc-a); margin-top:1.2mm; }
+  #printCatalog .pc-price span{ font-family:var(--sans); font-size:7.5pt; color:#8a7257; text-transform:uppercase; letter-spacing:.06em; }
+  #printCatalog .pc-desc{ font-size:8pt; line-height:1.38; color:#5a4631; margin:1.6mm auto 0; max-width:80mm; }
+  #printCatalog .pc-tag{ display:inline-block; margin-top:1.6mm; font-size:6.5pt; letter-spacing:.08em; text-transform:uppercase; color:#3f5e3a; }
+
+  /* Índice */
+  #printCatalog .pc-idx{ list-style:none; margin:3mm auto 0; padding:0; max-width:158mm; }
+  #printCatalog .pc-idx li{ display:flex; align-items:baseline; gap:3mm; padding:3mm 0; border-bottom:1px solid #ece0c9; }
+  #printCatalog .pc-idx-name{ font-family:var(--serif); font-size:13pt; color:#20160b; display:flex; flex-direction:column; }
+  #printCatalog .pc-idx-name small{ font-family:var(--sans); font-size:7.5pt; letter-spacing:.1em; text-transform:uppercase; color:#9a805f; margin-top:.6mm; }
+  #printCatalog .pc-idx-dots{ flex:1; border-bottom:1px dotted #c9b48c; transform:translateY(-2px); }
+  #printCatalog .pc-idx-pg{ font-family:var(--serif); font-size:13pt; color:var(--pc-a); }
+  #printCatalog .pc-idx-note{ font-size:8pt; line-height:1.5; color:#6b5235; max-width:158mm; margin:7mm auto 0; text-align:center; }
+
+  /* Folio */
+  #printCatalog .pc-folio{ position:absolute; left:16mm; right:16mm; bottom:9mm; display:flex; justify-content:space-between; align-items:center;
+    font-size:7.5pt; letter-spacing:.1em; text-transform:uppercase; color:#9a805f; border-top:1px solid #e8dabf; padding-top:2.5mm; }
+  #printCatalog .pc-folio-n{ color:var(--pc-a); font-weight:bold; }
+
+  /* Página QR (cartel carta) */
+  #printCatalog .pc-qr{ padding:0; }
+  #printCatalog .pc-qr img{ display:block; width:215.9mm; height:279.2mm; object-fit:cover; }
 }
