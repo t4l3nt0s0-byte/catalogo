@@ -134,7 +134,7 @@ window.CATALOGO = {
           desc:"Perfil fresco y cítrico, con notas de agave y un toque mineral." },
         { slug:"platinium-reposado-cristalino", nombre:"Reposado Cristalino", vol:"700 ml", precio:695, unidad:"botella", img:"platinium-reposado-cristalino.png",
           desc:"Reposado seis meses en roble americano y francés, con perfil aromático y cremoso." },
-        { slug:"platinium-anejo-cristalino-700", nombre:"Añejo Cristalino", vol:"700 ml", precio:845, unidad:"botella", img:"platinium-anejo-cristalino-700.png",
+        { slug:"platinium-anejo-cristalino-700", nombre:"Añejo Cristalino", vol:"700 ml", precio:845, unidad:"botella", img:"platinium-anejo-cristalino-700.png", video:"showcase-platinium-anejo",
           desc:"Tequila añejo cristalino en botella cuadrada con tapa facetada." },
         { slug:"platinium-anejo-cristalino-175", nombre:"Añejo Cristalino", vol:"1.75 L", precio:1855, unidad:"botella", img:"platinium-anejo-cristalino-175.png",
           desc:"Formato de 1.75 L del Añejo Cristalino Platinium." }

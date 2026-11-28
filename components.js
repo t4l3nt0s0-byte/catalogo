@@ -20,6 +20,7 @@
     {href:"index.html", t:"Inicio"},
     {href:"catalogo.html", t:"Catálogo"},
     {href:"personalizacion.html", t:"Personalización"},
+    {href:"predisenos.html", t:"Prediseños"},
     {href:"contacto.html", t:"Contacto"}
   ];
   var onLight = document.body.dataset.header === "light";
@@ -124,6 +125,7 @@
     +   '<div class="footer-col"><h4>Explorar</h4><ul>'
     +     '<li><a href="catalogo.html">Catálogo completo</a></li>'
     +     '<li><a href="personalizacion.html">Personalización</a></li>'
+    +     '<li><a href="predisenos.html">Prediseños 2026</a></li>'
     +     '<li><a href="catalogo.html#swarovski">Edición Swarovski®</a></li>'
     +     '<li><a href="catalogo.html#arte-legendario">Arte Legendario</a></li>'
     +   '</ul></div>'

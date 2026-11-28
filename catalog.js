@@ -89,8 +89,13 @@
     +     '<p class="desc" id="lbDesc"></p>'
     +     '<div class="pricebox"><b id="lbPrice"></b><small id="lbUnit"></small></div>'
     +     '<p class="note" id="lbNote"></p>'
+    +     '<div class="lb__buy">'
+    +       '<div class="lb__unit" id="lbUnitSel"><button type="button" data-u="botella" class="on">Botella</button><button type="button" data-u="caja">Caja</button></div>'
+    +       '<div class="lb__qty"><button type="button" id="lbMinus" aria-label="Menos">−</button><input id="lbQtyIn" type="number" value="1" min="1" inputmode="numeric"><button type="button" id="lbPlus" aria-label="Más">+</button></div>'
+    +     '</div>'
+    +     '<p class="lb__unitnote" id="lbUnitNote"></p>'
     +     '<div class="actions">'
-    +       '<button class="btn gold lg" id="lbAdd" data-add-slug="">Agregar a cotización</button>'
+    +       '<button class="btn gold lg" id="lbAdd">Agregar a cotización</button>'
     +       '<a class="btn wa lg" id="lbWa" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 32 32"><path d="M16 .4C7.4.4.5 7.3.5 15.9c0 2.8.7 5.4 2 7.8L.3 31.6l8.1-2.1c2.3 1.3 4.9 1.9 7.6 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.4 16 .4z"/></svg>Cotizar este por WhatsApp</a>'
     +       '<button class="btn ghost" data-close>Seguir viendo</button>'
     +     '</div>'
@@ -104,8 +109,26 @@
     name: lb.querySelector("#lbName"), vol: lb.querySelector("#lbVol"),
     desc: lb.querySelector("#lbDesc"), price: lb.querySelector("#lbPrice"),
     unit: lb.querySelector("#lbUnit"), note: lb.querySelector("#lbNote"),
-    wa: lb.querySelector("#lbWa"), add: lb.querySelector("#lbAdd")
+    wa: lb.querySelector("#lbWa"), add: lb.querySelector("#lbAdd"),
+    unitSel: lb.querySelector("#lbUnitSel"), qtyIn: lb.querySelector("#lbQtyIn"),
+    minus: lb.querySelector("#lbMinus"), plus: lb.querySelector("#lbPlus"), unitNote: lb.querySelector("#lbUnitNote")
   };
+  var cur = {slug:null, p:null, unit:"botella"};
+  function updateBuy(){
+    var p=cur.p; if(!p) return;
+    var qty=Math.max(1, parseInt(el.qtyIn.value,10)||1);
+    var caja = cur.unit==="caja";
+    var per = caja ? p.precio*window.porCaja(p.vol) : p.precio;
+    el.unitNote.innerHTML = caja
+      ? ('Caja de <b>'+window.porCaja(p.vol)+' botellas</b> · '+peso(per)+' c/u &nbsp;→&nbsp; <b>'+peso(per*qty)+'</b>')
+      : (qty>1 ? ('<b>'+qty+'</b> botellas &nbsp;→&nbsp; <b>'+peso(per*qty)+'</b>') : 'Precio por botella');
+  }
+  function setUnit(u){
+    if(u==="caja" && !window.cajaDisponible(cur.p)) return;
+    cur.unit=u;
+    el.unitSel.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-u")===u); });
+    updateBuy();
+  }
 
   function setMode(mode){
     var btns = el.toggle.querySelectorAll("button");
@@ -132,7 +155,11 @@
     el.note.style.display = p.tag ? "" : "none";
     var msg = "Hola Casa Don Ramón, me interesa *"+p.nombre+"* de la colección "+col.nombre+" ("+p.vol+", "+peso(p.precio)+"). ¿Me pueden dar más información?";
     el.wa.href = window.waLink(msg);
-    el.add.setAttribute("data-add-slug", slug);
+    // unidad botella/caja + cantidad
+    cur.slug = slug; cur.p = p; cur.unit = "botella";
+    var cajaBtn = el.unitSel.querySelector('[data-u="caja"]');
+    cajaBtn.style.display = window.cajaDisponible(p) ? "" : "none";
+    el.qtyIn.value = 1; setUnit("botella");
 
     // video
     if(p.video){
@@ -156,9 +183,20 @@
     el.video.pause();
   }
 
+  // controles de compra del lightbox
+  el.unitSel.addEventListener("click", function(e){ var b=e.target.closest("button"); if(b) setUnit(b.getAttribute("data-u")); });
+  el.minus.addEventListener("click", function(){ el.qtyIn.value=Math.max(1,(parseInt(el.qtyIn.value,10)||1)-1); updateBuy(); });
+  el.plus.addEventListener("click", function(){ el.qtyIn.value=(parseInt(el.qtyIn.value,10)||1)+1; updateBuy(); });
+  el.qtyIn.addEventListener("input", updateBuy);
+  el.add.addEventListener("click", function(){
+    if(!cur.slug) return;
+    window.Cart.add(cur.slug, cur.unit, Math.max(1,parseInt(el.qtyIn.value,10)||1));
+  });
+
   // delegación de eventos
   document.addEventListener("click", function(e){
     if(e.target.closest("[data-add-slug]")) return; // el carrito maneja este clic
+    if(e.target.closest(".lb__buy") || e.target.closest("#lbAdd")) return; // controles de compra
     var card = e.target.closest(".prod-card");
     if(card){ open(card.dataset.slug); return; }
     if(e.target.closest("[data-close]")){ close(); return; }
