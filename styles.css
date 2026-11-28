@@ -635,6 +635,37 @@ section{position:relative}
 .aviso a{color:var(--gold-deep);text-decoration:underline}
 .aviso-note{font-size:.82rem!important;opacity:.85;border-top:1px solid var(--line);padding-top:1rem;margin-top:.3rem!important}
 
+/* ---------- Comparte (sección inicio) ---------- */
+.share-wrap{display:grid;grid-template-columns:1.6fr .9fr;gap:3rem;align-items:center}
+.share-copy h2{color:var(--cream);font-size:clamp(2rem,4.6vw,3rem);margin:.4rem 0 1rem}
+.share-copy p{color:rgba(247,239,225,.72);max-width:34rem;margin:0 0 2rem;line-height:1.7}
+.share-main{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:1.4rem}
+.share-main .btn{display:inline-flex;align-items:center;gap:.6em}
+.share-main .ico{width:17px;height:17px;flex:0 0 auto}
+.share-net{display:flex;flex-wrap:wrap;gap:.6rem}
+.share-chip{font-family:var(--sans);font-size:.78rem;letter-spacing:.08em;color:var(--cream);
+  background:rgba(247,239,225,.06);border:1px solid var(--line-2);border-radius:40px;padding:.62em 1.3em;cursor:pointer;transition:.3s;text-decoration:none}
+.share-chip:hover{background:var(--gold-deep);border-color:var(--gold-2);color:#2a1b0c}
+.share-qr{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.9rem}
+.share-qr img{width:200px;max-width:58vw;background:#fff;padding:12px;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.share-qr span{font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,239,225,.55)}
+@media (max-width:820px){.share-wrap{grid-template-columns:1fr;gap:2.2rem;text-align:center}.share-copy p{margin-inline:auto}.share-main,.share-net{justify-content:center}}
+
+/* ---------- Compartir en el pie (todas las páginas) ---------- */
+.footer-share{border-top:1px solid var(--line-2);margin-top:2.6rem;padding:1.8rem 0 .2rem;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.1rem}
+.fs-label{font-family:var(--serif);font-size:1.05rem;color:var(--cream);margin-right:.3rem}
+.fs-btns{display:flex;flex-wrap:wrap;gap:.5rem}
+.fs-btn{font-family:var(--sans);font-size:.72rem;letter-spacing:.05em;color:rgba(247,239,225,.82);
+  background:rgba(247,239,225,.05);border:1px solid var(--line-2);border-radius:30px;padding:.52em 1.1em;cursor:pointer;transition:.3s;text-decoration:none}
+.fs-btn:hover{color:#2a1b0c;background:var(--gold-2);border-color:var(--gold-2)}
+.fs-btn.fs-primary{background:var(--gold-deep);border-color:var(--gold-2);color:#2a1b0c}
+.fs-btn.copied{background:#3c6e4f;border-color:#3c6e4f;color:#fff}
+
+/* ---------- Contador de visitas (discreto, admin) ---------- */
+.visit-counter{display:none;text-align:center;margin-top:1.3rem;
+  font-family:var(--sans);font-size:.66rem;letter-spacing:.1em;color:rgba(247,239,225,.3)}
+.visit-counter.show{display:block}
+
 /* botón imprimir en el pie */
 .print-link{background:none;border:0;border-bottom:1px solid var(--line-2);color:rgba(247,239,225,.55);
   font-family:var(--sans);font-size:.74rem;letter-spacing:.06em;cursor:pointer;padding:0 0 2px;transition:color .3s}

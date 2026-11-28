@@ -170,10 +170,23 @@
     +     '<li><span>Envíos a toda la República</span></li>'
     +   '</ul></div>'
     + '</div>'
+    + '<div class="footer-share">'
+    +   '<span class="fs-label">Comparte esta página y ayúdanos a crecer</span>'
+    +   '<div class="fs-btns">'
+    +     '<button type="button" class="fs-btn fs-primary" data-share="native">Compartir</button>'
+    +     '<button type="button" class="fs-btn" data-share="copy">Copiar enlace</button>'
+    +     '<a class="fs-btn" data-share="whatsapp">WhatsApp</a>'
+    +     '<a class="fs-btn" data-share="facebook">Facebook</a>'
+    +     '<a class="fs-btn" data-share="telegram">Telegram</a>'
+    +     '<a class="fs-btn" data-share="x">X</a>'
+    +     '<a class="fs-btn" data-share="email">Correo</a>'
+    +   '</div>'
+    + '</div>'
     + '<div class="footer-bottom">'
     +   '<span>© '+year+' '+M.casa+'. Todos los derechos reservados. · <a href="index.html#aviso-privacidad">Aviso de privacidad</a></span>'
     +   '<span class="legal">Evita el exceso. Venta exclusiva para mayores de 18 años. '+M.vigencia+'</span>'
     + '</div>'
+    + '<div class="visit-counter" id="visitCounter" title="Conteo de visitas">Visitas al sitio: <span id="visitCount">—</span></div>'
     + '</div>';
   document.body.appendChild(footer);
 
@@ -198,6 +211,65 @@
   pb.addEventListener("click", function(){ window.print(); });
   var fb = footer.querySelector(".footer-bottom");
   if(fb) fb.appendChild(pb);
+
+  // ---- COMPARTIR (share nativo, copiar enlace y enlaces directos) ----
+  (function wireShare(){
+    var canon = document.querySelector('link[rel=canonical]');
+    var url = (canon && canon.href) || location.href;
+    if(location.protocol === "file:") url = (M.web || url); // en local usa la URL pública
+    var title = M.casa + " · Detalles con Agave";
+    var text = "Descubre " + title + " — tequilas y mezcales de colección y grabado personalizado.";
+    var u = encodeURIComponent(url), t = encodeURIComponent(text), ti = encodeURIComponent(title);
+    var links = {
+      whatsapp: "https://wa.me/?text=" + t + "%20" + u,
+      facebook: "https://www.facebook.com/sharer/sharer.php?u=" + u,
+      telegram: "https://t.me/share/url?url=" + u + "&text=" + t,
+      x:        "https://twitter.com/intent/tweet?url=" + u + "&text=" + t,
+      email:    "mailto:?subject=" + ti + "&body=" + t + "%20" + u
+    };
+    function copyLink(btn){
+      var original = btn.getAttribute("data-label") || btn.textContent;
+      if(!btn.getAttribute("data-label")) btn.setAttribute("data-label", original);
+      function done(){ btn.textContent = "¡Enlace copiado!"; btn.classList.add("copied");
+        setTimeout(function(){ btn.textContent = btn.getAttribute("data-label"); btn.classList.remove("copied"); }, 1800); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(fallback);
+      } else fallback();
+      function fallback(){ var ta=document.createElement("textarea"); ta.value=url; ta.setAttribute("readonly","");
+        ta.style.position="absolute"; ta.style.left="-9999px"; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand("copy"); }catch(e){} ta.remove(); done(); }
+    }
+    document.querySelectorAll("[data-share]").forEach(function(el){
+      var k = el.getAttribute("data-share");
+      if(links[k]){ el.setAttribute("href", links[k]); el.setAttribute("target","_blank"); el.setAttribute("rel","noopener"); }
+      else if(k === "native"){
+        el.addEventListener("click", function(){
+          if(navigator.share){ navigator.share({title:title, text:text, url:url}).catch(function(){}); }
+          else copyLink(el);
+        });
+      }
+      else if(k === "copy"){ el.addEventListener("click", function(){ copyLink(el); }); }
+    });
+  })();
+
+  // ---- CONTADOR DE VISITAS (servicio gratuito, sin backend) ----
+  (function visitCounter(){
+    var span = document.getElementById("visitCount");
+    var box = document.getElementById("visitCounter");
+    if(!span || !box) return;
+    // Para cambiar de servicio, edita la URL base de abajo. Namespace/clave únicos de este sitio:
+    var NS = "casa-don-ramon-detalles-agave", KEY = "visitas";
+    var base = "https://abacus.jasoncameron.dev";
+    var hit = sessionStorage.getItem("dcr_counted") !== "1"; // 1 visita por sesión
+    var endpoint = base + (hit ? "/hit/" : "/get/") + NS + "/" + KEY;
+    fetch(endpoint).then(function(r){ return r.json(); }).then(function(d){
+      var v = d && (d.value != null ? d.value : d.count);
+      if(v == null) return;
+      try{ sessionStorage.setItem("dcr_counted","1"); }catch(e){}
+      span.textContent = Number(v).toLocaleString("es-MX");
+      box.classList.add("show");
+    }).catch(function(){ /* si el servicio no responde, no mostramos nada */ });
+  })();
 
   // ---- Reveal on scroll ----
   var io = new IntersectionObserver(function(entries){
