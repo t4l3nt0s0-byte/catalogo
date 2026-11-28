@@ -81,7 +81,7 @@
   };
   var track = TRACKS[PAGE] || "ambiente-inicio";
   var audio = document.createElement("audio");
-  audio.loop = true; audio.preload = "none"; audio.volume = 0.32;
+  audio.loop = true; audio.preload = "none"; audio.volume = 0.24;
   audio.innerHTML = '<source src="'+track+'.ogg" type="audio/ogg"><source src="'+track+'.mp3" type="audio/mpeg">';
   document.body.appendChild(audio);
 

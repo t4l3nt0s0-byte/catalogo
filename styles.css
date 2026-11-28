@@ -444,6 +444,17 @@ section{position:relative}
 .ci-qty span{min-width:14px;text-align:center;font-size:.85rem}
 .ci-rm{background:none;border:0;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brown-soft);cursor:pointer;transition:.3s}
 .ci-rm:hover{color:#c0392b}
+.ci-engrave{margin-top:.55rem;display:inline-flex;align-items:center;gap:.45em;background:none;border:0;cursor:pointer;
+  font-family:var(--sans);font-size:.68rem;letter-spacing:.03em;color:var(--brown-soft);transition:color .3s;padding:0;text-align:left}
+.ci-engrave .box{width:15px;height:15px;border:1px solid var(--line);border-radius:3px;display:inline-grid;place-items:center;flex:0 0 auto;transition:.3s}
+.ci-engrave.on{color:var(--gold-deep);font-weight:400}
+.ci-engrave.on .box{background:var(--gold-deep);border-color:var(--gold-deep)}
+.ci-engrave.on .box::after{content:"✓";color:#fff;font-size:10px;line-height:1}
+.ci-engrave:hover{color:var(--espresso)}
+.ci-cot{font-style:normal;color:var(--gold-deep);font-size:.66rem;display:block;margin-top:.15rem;letter-spacing:.03em}
+#cartBuy{width:100%;justify-content:center}
+#cartBuy.disabled,#cartQuote.disabled{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+.cart-hint strong,.cart-note strong{color:var(--espresso);font-weight:500}
 .cart-empty{text-align:center;padding:3rem 1rem;color:var(--brown-soft)}
 .cart-empty svg{width:48px;height:48px;color:var(--line);margin-bottom:1rem}
 .cart-empty p{font-family:var(--serif);font-size:1.4rem;color:var(--espresso);margin:0 0 .3rem}
