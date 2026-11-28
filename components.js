@@ -170,18 +170,6 @@
     +     '<li><span>Envíos a toda la República</span></li>'
     +   '</ul></div>'
     + '</div>'
-    + '<div class="footer-share">'
-    +   '<span class="fs-label">Comparte esta página y ayúdanos a crecer</span>'
-    +   '<div class="fs-btns">'
-    +     '<button type="button" class="fs-btn fs-primary" data-share="native">Compartir</button>'
-    +     '<button type="button" class="fs-btn" data-share="copy">Copiar enlace</button>'
-    +     '<a class="fs-btn" data-share="whatsapp">WhatsApp</a>'
-    +     '<a class="fs-btn" data-share="facebook">Facebook</a>'
-    +     '<a class="fs-btn" data-share="telegram">Telegram</a>'
-    +     '<a class="fs-btn" data-share="x">X</a>'
-    +     '<a class="fs-btn" data-share="email">Correo</a>'
-    +   '</div>'
-    + '</div>'
     + '<div class="footer-bottom">'
     +   '<span>© '+year+' '+M.casa+'. Todos los derechos reservados. · <a href="index.html#aviso-privacidad">Aviso de privacidad</a></span>'
     +   '<span class="legal">Evita el exceso. Venta exclusiva para mayores de 18 años. '+M.vigencia+'</span>'
@@ -202,15 +190,6 @@
   pFoot.className = "print-only print-footer";
   pFoot.innerHTML = 'Precios en MXN por botella sin grabado; el grabado se cotiza por separado. '+M.vigencia+' Venta exclusiva para mayores de 18 años.';
   document.body.appendChild(pFoot);
-
-  // botón imprimir / guardar PDF (en el pie)
-  var pb = document.createElement("button");
-  pb.className = "print-link";
-  pb.type = "button";
-  pb.textContent = "Imprimir / Guardar PDF";
-  pb.addEventListener("click", function(){ window.print(); });
-  var fb = footer.querySelector(".footer-bottom");
-  if(fb) fb.appendChild(pb);
 
   // ---- COMPARTIR (share nativo, copiar enlace y enlaces directos) ----
   (function wireShare(){
@@ -249,6 +228,42 @@
         });
       }
       else if(k === "copy"){ el.addEventListener("click", function(){ copyLink(el); }); }
+    });
+  })();
+
+  // ---- CARTEL QR: descargar, compartir e imprimir (tamaño carta) ----
+  (function wireQR(){
+    var FILE = "qr-cartel.png";
+    var DLNAME = "Cartel-Detalles-con-Agave-carta.png";
+    function download(){
+      var a = document.createElement("a");
+      a.href = FILE; a.download = DLNAME;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    function printCartel(){
+      var w = window.open("", "_blank");
+      if(!w){ download(); return; }
+      w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cartel · Detalles con Agave</title>'
+        + '<style>@page{size:letter;margin:0}html,body{margin:0;padding:0}'
+        + 'img{width:100%;height:auto;display:block}</style></head><body>'
+        + '<img src="' + FILE + '" onload="setTimeout(function(){window.focus();window.print();},150)"></body></html>');
+      w.document.close();
+    }
+    function shareQR(){
+      if(navigator.canShare && window.File && window.fetch){
+        fetch(FILE).then(function(r){ return r.blob(); }).then(function(blob){
+          var file = new File([blob], "Detalles-con-Agave.png", {type:"image/png"});
+          if(navigator.canShare({files:[file]})){
+            navigator.share({ files:[file], title:"Detalles con Agave",
+              text:"Escanea el código y descubre nuestra colección de tequilas y mezcales." }).catch(function(){});
+          } else { download(); }
+        }).catch(function(){ download(); });
+      } else { download(); }
+    }
+    var map = { download:download, share:shareQR, print:printCartel };
+    document.querySelectorAll("[data-qr]").forEach(function(el){
+      var k = el.getAttribute("data-qr");
+      if(map[k]) el.addEventListener("click", map[k]);
     });
   })();
 
