@@ -14,6 +14,11 @@ Catálogo digital de botellas de colección y servicio de grabado personalizado,
 - **Clic para ampliar**: cada botella abre una ficha grande con su información, precio y botón de WhatsApp.
 - **Contacto por WhatsApp** al **55 2669 6555** desde botones, botón flotante y un formulario que arma el mensaje. Atención a clientes: **Ilse Garrido · Ilse.garrido@dontequila.com.mx** · Instagram **@DetallesconAgave.MX924908**.
 - **Tarjeta para compartir** (vista previa Open Graph `og-card.jpg`) y **código QR** (`qr-detalles-con-agave.png`) que llevan a la página.
+- **Carrito por botella o por caja:** en cada producto el cliente elige botella o caja (12 botellas por defecto) y el precio se calcula solo; puede comprar o cotizar por WhatsApp.
+- **Imágenes en alta resolución** de la Colección Elementos (Tierra, Fuego, Éter, Alma, Aire, Agua).
+- **Prediseños 2026** (`predisenos.html`): catálogo de diseños de grabado por categoría (`predi-01.jpg`…`predi-44.jpg`), con opción de que el cliente comparta su propio diseño por WhatsApp, sujeto a aprobación del diseñador por tamaño.
+
+> Nota: las **botellas por caja** están puestas por defecto en 12 (y 24 para 50/200 ml, 6 para 1.75 L, 4 para 3 L). Para cambiarlas, edita la función `porCaja` al inicio de `cart.js`.
 - **Música ambiental** relajante y libre de derechos (`ambiente-agave.mp3/.ogg`), con botón de encender/apagar (apagada por defecto; recuerda tu preferencia al navegar).
 - **Impresión / PDF**: el botón *Descargar catálogo en PDF* (o Ctrl/Cmd + P) genera un catálogo limpio con el encabezado de la marca y los datos de contacto. Listo para enviar.
 - **100% responsivo** (teléfono, tablet y escritorio).
