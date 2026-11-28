@@ -8,6 +8,11 @@ window.CATALOGO = {
     casa: "Tequilas y Mezcales Casa Don Ramón",
     whatsapp: "525526696555",
     whatsappVisible: "55 2669 6555",
+    email: "Ilse.garrido@dontequila.com.mx",
+    contacto: "Ilse Garrido",
+    instagram: "DetallesconAgave.MX924908",
+    instagramUrl: "https://www.instagram.com/detallesconagave.mx924908/",
+    web: "https://t4l3nt0s0-byte.github.io/catalogo/",
     vigencia: "Precios de lista al público vigentes a partir del 15 de agosto de 2026 y sujetos a cambios. Consulta disponibilidad."
   },
 

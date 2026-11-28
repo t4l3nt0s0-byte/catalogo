@@ -81,7 +81,7 @@
   };
   var track = TRACKS[PAGE] || "ambiente-inicio";
   var audio = document.createElement("audio");
-  audio.loop = true; audio.preload = "none"; audio.volume = 0.24;
+  audio.loop = true; audio.preload = "auto"; audio.volume = 0.24;
   audio.innerHTML = '<source src="'+track+'.ogg" type="audio/ogg"><source src="'+track+'.mp3" type="audio/mpeg">';
   document.body.appendChild(audio);
 
@@ -90,31 +90,25 @@
   sndBtn.setAttribute("aria-label", "Activar o silenciar música");
   var ICON_ON  = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16 8.5a4 4 0 010 7M18.5 6a7.5 7.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   var ICON_OFF = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-  function readPref(){ try{ return localStorage.getItem("cdrAudio")==="on"; }catch(e){ return false; } }
+  // Encendida por defecto; solo queda apagada si el usuario la apagó antes.
+  function readPref(){ try{ var v=localStorage.getItem("cdrAudio"); return v===null?true:v==="on"; }catch(e){ return true; } }
   function savePref(v){ try{ localStorage.setItem("cdrAudio", v?"on":"off"); }catch(e){} }
   function render(on){ sndBtn.innerHTML = on?ICON_ON:ICON_OFF; sndBtn.classList.toggle("on", on); }
-  var playing = false;
-  function start(){ audio.play().then(function(){ playing=true; render(true); }).catch(function(){ playing=false; render(false); }); }
-  function stop(){ audio.pause(); playing=false; render(false); }
-  render(false);
+  var playing = false, armed = false;
+  var GEST = ["pointerdown","keydown","touchstart","scroll","click"];
+  function onGesture(){ if(!playing && readPref()) tryPlay(); }
+  function arm(){ if(armed) return; armed=true; GEST.forEach(function(ev){ window.addEventListener(ev,onGesture,{passive:true}); }); }
+  function disarm(){ if(!armed) return; armed=false; GEST.forEach(function(ev){ window.removeEventListener(ev,onGesture); }); }
+  function tryPlay(){ audio.play().then(function(){ playing=true; render(true); disarm(); }).catch(function(){ playing=false; }); }
+  function stop(){ audio.pause(); playing=false; render(false); disarm(); }
   sndBtn.addEventListener("click", function(){
     if(playing){ stop(); savePref(false); }
-    else { start(); savePref(true); }
+    else { savePref(true); render(true); tryPlay(); arm(); }
   });
   document.body.appendChild(sndBtn);
-  // reanudar entre páginas: si quedó activada, arranca al primer gesto del usuario
-  if(readPref()){
-    render(true); // muestra estado "encendido"
-    var resume = function(){
-      start();
-      window.removeEventListener("pointerdown", resume);
-      window.removeEventListener("keydown", resume);
-      window.removeEventListener("scroll", resume);
-    };
-    window.addEventListener("pointerdown", resume, {once:true});
-    window.addEventListener("keydown", resume, {once:true});
-    window.addEventListener("scroll", resume, {once:true, passive:true});
-  }
+  // Al entrar y al cambiar de página: si está activada, intenta sonar de inmediato
+  // y, si el navegador lo bloquea, arranca en cuanto el usuario interactúe.
+  if(readPref()){ render(true); tryPlay(); arm(); } else { render(false); }
 
   // ---- FOOTER ----
   var footer = document.createElement("footer");
@@ -135,10 +129,10 @@
     +   '</ul></div>'
     +   '<div class="footer-col"><h4>Contacto</h4><ul>'
     +     '<li><a href="'+window.waLink(defaultMsg)+'" target="_blank" rel="noopener">WhatsApp '+M.whatsappVisible+'</a></li>'
-    +     '<li><a href="mailto:ilse.g4rrido@gmail.com">Ilse Garrido · correo</a></li>'
+    +     '<li><a href="mailto:'+M.email+'">'+M.email+'</a></li>'
+    +     '<li><a href="'+M.instagramUrl+'" target="_blank" rel="noopener">Instagram @'+M.instagram+'</a></li>'
     +     '<li><a href="contacto.html">Pedidos y cotizaciones</a></li>'
     +     '<li><span>Envíos a toda la República</span></li>'
-    +     '<li><span>Pedidos desde 1 botella</span></li>'
     +   '</ul></div>'
     + '</div>'
     + '<div class="footer-bottom">'
@@ -153,7 +147,7 @@
   pHead.className = "print-only print-header";
   pHead.innerHTML =
     '<div class="ph-brand">DETALLES CON AGAVE · '+M.casa+'</div>'
-    + '<div class="ph-meta">Catálogo de botellas · WhatsApp '+M.whatsappVisible+' · ilse.g4rrido@gmail.com</div>';
+    + '<div class="ph-meta">Catálogo de botellas · WhatsApp '+M.whatsappVisible+' · '+M.email+' · @'+M.instagram+'</div>';
   document.body.prepend(pHead);
 
   var pFoot = document.createElement("div");
