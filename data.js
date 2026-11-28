@@ -78,9 +78,9 @@ window.CATALOGO = {
       subtitulo: "Talavera firmada",
       resumen: "Cerámica blanca con motivos florales pintados a mano. La cocción lenta del agave realza su dulzura natural.",
       productos: [
-        { slug:"ceramica-plata", nombre:"Plata", vol:"750 ml", precio:2700, unidad:"botella", img:"ceramica-plata.png",
+        { slug:"ceramica-plata", nombre:"Plata", vol:"750 ml", precio:2700, unidad:"botella", img:"ceramica-plata.png", video:"showcase-ceramica-plata",
           desc:"Cerámica blanca con motivos florales azules. La cocción lenta del agave realza su dulzura natural." },
-        { slug:"ceramica-reposado", nombre:"Reposado", vol:"750 ml", precio:3200, unidad:"botella", img:"ceramica-reposado.png", video:"showcase-ceramica-reposado",
+        { slug:"ceramica-reposado", nombre:"Reposado", vol:"750 ml", precio:3200, unidad:"botella", img:"ceramica-reposado.png",
           desc:"Botella de cerámica blanca con motivos azules y amarillos, firmada por Luis Miguel." },
         { slug:"ceramica-anejo", nombre:"Añejo", vol:"750 ml", precio:3900, unidad:"botella", img:"ceramica-anejo.png",
           desc:"Botella de cerámica blanca con motivos florales azules y rojos, firmada por Luis Miguel." }
@@ -134,7 +134,7 @@ window.CATALOGO = {
           desc:"Perfil fresco y cítrico, con notas de agave y un toque mineral." },
         { slug:"platinium-reposado-cristalino", nombre:"Reposado Cristalino", vol:"700 ml", precio:695, unidad:"botella", img:"platinium-reposado-cristalino.png",
           desc:"Reposado seis meses en roble americano y francés, con perfil aromático y cremoso." },
-        { slug:"platinium-anejo-cristalino-700", nombre:"Añejo Cristalino", vol:"700 ml", precio:845, unidad:"botella", img:"platinium-anejo-cristalino-700.png", video:"showcase-platinium-anejo",
+        { slug:"platinium-anejo-cristalino-700", nombre:"Añejo Cristalino", vol:"700 ml", precio:845, unidad:"botella", img:"platinium-anejo-cristalino-700.png",
           desc:"Tequila añejo cristalino en botella cuadrada con tapa facetada." },
         { slug:"platinium-anejo-cristalino-175", nombre:"Añejo Cristalino", vol:"1.75 L", precio:1855, unidad:"botella", img:"platinium-anejo-cristalino-175.png",
           desc:"Formato de 1.75 L del Añejo Cristalino Platinium." }
