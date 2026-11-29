@@ -3,7 +3,7 @@
 Sitio web de catálogo para **Tequilas y Mezcales Casa Don Ramón – Detalles con Agave**.
 Catálogo digital de botellas de colección y servicio de grabado personalizado, con contacto directo por WhatsApp. **No incluye compras en línea ni métodos de pago** (catálogo especializado).
 
-> **Todos los archivos están en una sola carpeta (sin subcarpetas)** para que puedas subirlos a GitHub de un solo arrastre, sin crear carpetas.
+> **Todos los archivos están en una sola carpeta (sin subcarpetas)** para que puedas subirlos a GitHub de un solo arrastre, sin crear carpetas asi no trabajo doble despues.
 
 ## ✨ Características
 
@@ -70,3 +70,4 @@ El número de WhatsApp y el texto legal se cambian en el objeto `marca`, al inic
 - **Verificación de edad:** al entrar aparece una ventana de mayoría de edad (18+). Se recuerda por dispositivo; para volver a verla, borra los datos del sitio en el navegador.
 - **Botones de compartir:** usan el menú nativo del celular (`Compartir`), copiar enlace y enlaces directos (WhatsApp, Facebook, Telegram, X, Correo). No se usan logotipos de marca, solo nombres en texto, para evitar problemas de derechos.
 - **Contador de visitas:** aparece discreto hasta abajo del pie. Usa un servicio gratuito sin servidor (`abacus.jasoncameron.dev`) y cuenta 1 visita por sesión. Si algún día deja de mostrarse, el servicio puede estar caído: en `components.js`, busca `visitCounter` y cambia la variable `base` por otro servicio de conteo. Para que el número solo lo veas tú, se puede ocultar a los clientes bajo petición.
+las notas las dejo por si alguien mas tiene que entender que se hizo y como y no anden investigando que desmadre dejo jajajaja
